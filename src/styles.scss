@@ -1,1 +1,37 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+    --color-primary: #3AA6A1;
+    --color-secondary: #F2C94C;
+    --color-accent: #F29985;
+    --color-background: #F8F7F3;
+    --color-text: #333333;
+
+    --surface-contrast: #ffffff;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    button {
+        padding: 0.5rem 0.8rem;
+        border: none;
+        border-radius: 8px;
+    }
+
+    select {
+        padding: .4rem .5rem;
+        border-radius: .35rem;
+        border: 1px solid rgba(0, 0, 0, 0.08)
+    }
+    .subnav{
+        justify-content: end;
+    }
+}

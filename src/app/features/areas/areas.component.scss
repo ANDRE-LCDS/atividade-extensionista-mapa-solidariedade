@@ -1,0 +1,81 @@
+.areas {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.subtitle {
+    font-size: .9rem;
+    color: #4b5563;
+}
+
+.metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    font-size: .85rem;
+}
+
+.metrics>div {
+    background: #f9fafb;
+    border-radius: .6rem;
+    padding: .5rem .7rem;
+    flex: 1 1 90px;
+}
+
+.metrics span {
+    display: block;
+    color: #6b7280;
+    font-size: .75rem;
+}
+
+.metrics strong {
+    font-size: 1rem;
+}
+
+.partners {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    font-size: .8rem;
+    align-items: center;
+}
+
+.pill {
+    padding: .15rem .5rem;
+    border-radius: 999px;
+    background: #e0f2fe;
+    border: 1px solid #7dd3fc;
+}
+
+.none {
+    color: #9ca3af;
+}
+
+.hint {
+    font-size: .75rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+.areas-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem
+}
+
+.subnav {
+    display: flex;
+    gap: .5rem
+}
+
+.subnav a {
+    padding: .4rem .6rem;
+    border-radius: .35rem;
+    text-decoration: none
+}
+
+.subnav a.active {
+    background: var(--color-primary);
+    color: var(--surface-contrast)
+}

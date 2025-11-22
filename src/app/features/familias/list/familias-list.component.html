@@ -1,0 +1,56 @@
+<section class="familias-list">
+  <h2>Famílias em acompanhamento</h2>
+
+  <div class="filters">
+    <label>
+      Prioridade:
+      <select (change)="onPrioridadeChange($event)">
+         <option *ngFor="let prioridade of optionsPrioridade" [value]="prioridade.key">{{prioridade.value}}</option>
+      </select>
+    </label>
+    <label>
+      Situação:
+      <select (change)="onSituacaoChange($event)">
+        <option *ngFor="let situacao of optionsSituacoes" [value]="situacao.key">{{situacao.value}}</option>
+      </select>
+    </label>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Família (responsável)</th>
+        <th>Bairro</th>
+        <th>Microrregião</th>
+        <th>Membros</th>
+        <th>Prioridade</th>
+        <th>Situação</th>
+        <th>Vínculo CRAS</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let f of familiasFiltradas">
+        <td>{{ f.nomeReferencia }}</td>
+        <td>{{ f.bairro }}</td>
+        <td>{{ f.microregiao }}</td>
+        <td>{{ f.numeroMembros }}</td>
+        <td>
+           <span class="pill" [class]="f.prioridade">
+            {{ f.prioridade | chaveValor:optionsPrioridade:'—' }}
+          </span>
+         </td>
+        <td>
+          <span class="pill" [class]="f.situacao">
+            {{ f.situacao| chaveValor:optionsSituacoes:'—' }}
+          </span>
+        </td>
+        <td>{{ f.vinculoCras || '—' }}</td>
+        <td class="actions">
+          <button class="btn small" (click)="editar(f)">Editar</button>
+          <button class="btn small danger" (click)="remover(f)">Remover</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>

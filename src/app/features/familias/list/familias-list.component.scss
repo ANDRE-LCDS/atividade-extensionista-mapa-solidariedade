@@ -1,0 +1,160 @@
+.familias-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem
+}
+
+.actions {
+    gap: .5rem;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.btn.small {
+    padding: .3rem .5rem
+}
+
+.btn.danger {
+    background: #ffecec;
+    color: #9b1c1c
+}
+
+.filters {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.table {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-collapse: collapse;
+    background: var(--surface-contrast);
+    border-radius: .75rem;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+}
+
+.table th,
+.table td {
+    font-size: .85rem;
+    padding: clamp(.35rem, 1.2vw, .6rem) clamp(.4rem, 1.5vw, .75rem);
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.table th {
+    background: rgba(0, 0, 0, 0.03);
+    text-align: left
+}
+
+.pill {
+    padding: .15rem .5rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    border: 1px solid transparent
+}
+
+.pill.aguardando_visita {
+    background: var(--color-secondary);
+    color: #000;
+    border-color: rgba(0, 0, 0, 0.06)
+}
+
+.pill.em_acompanhamento {
+    background: var(--color-primary);
+    color: var(--surface-contrast);
+    border-color: rgba(0, 0, 0, 0.06)
+}
+
+.pill.concluido {
+    background: rgba(0, 0, 0, 0.04);
+    color: var(--color-text);
+    border-color: rgba(0, 0, 0, 0.06)
+}
+
+.pill.alta {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
+}
+
+.pill.media {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #fcd34d;
+}
+
+.pill.baixa {
+    background: #d1fae5;
+    color: #065f46;
+    border-color: #6ee7b7;
+}
+
+@media (max-width: 768px) {
+    .table {
+        display: block;
+        width: 100%;
+        overflow: visible;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table tbody {
+        display: block;
+    }
+
+    .table tbody tr {
+        display: block;
+        margin-bottom: 1rem;
+        background: var(--surface-contrast);
+        padding: .75rem;
+        border-radius: .5rem;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .table tbody tr td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: .35rem 0;
+        border-bottom: none;
+        white-space: normal;
+        gap: .5rem;
+    }
+
+    .table tbody tr td:before {
+        content: "";
+        font-size: .75rem;
+        color: rgba(0, 0, 0, 0.6);
+        flex: 0 0 45%;
+        max-width: 45%;
+    }
+
+    .table tbody tr td:nth-child(1):before { content: "Família (responsável)"; }
+    .table tbody tr td:nth-child(2):before { content: "Bairro"; }
+    .table tbody tr td:nth-child(3):before { content: "Microrregião"; }
+    .table tbody tr td:nth-child(4):before { content: "Membros"; }
+    .table tbody tr td:nth-child(5):before { content: "Prioridade"; }
+    .table tbody tr td:nth-child(6):before { content: "Situação"; }
+    .table tbody tr td:nth-child(7):before { content: "Vínculo CRAS"; }
+    .table tbody tr td:nth-child(8):before { content: "Ações"; }
+
+    .table tbody tr td:first-child {
+        font-weight: 600;
+    }
+
+    .table tbody tr td.actions {
+        justify-content: flex-end;
+    }
+
+    .pill {
+        display: inline-block;
+        white-space: nowrap;
+    }
+}
+

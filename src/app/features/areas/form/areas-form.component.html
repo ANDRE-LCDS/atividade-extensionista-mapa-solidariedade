@@ -1,0 +1,38 @@
+<section class="area-form">
+  <h2>{{ editingId ? 'Editar área' : 'Cadastrar área' }}</h2>
+
+  <form (ngSubmit)="salvar()">
+    <div class="form-row">
+      <label>
+        Nome
+        <input type="text" [(ngModel)]="form.nome" name="nome" required />
+      </label>
+      <label>
+        Microrregião
+        <input type="text" [(ngModel)]="form.microregiao" name="microregiao" />
+      </label>
+    </div>
+
+    <div class="form-row">
+      <label>
+        Famílias identificadas
+        <input type="number" min="0" [(ngModel)]="form.familiasIdentificadas" name="familiasIdentificadas" />
+      </label>
+      <label>
+        Famílias alcançadas
+        <input type="number" min="0" [(ngModel)]="form.familiasAlcancadas" name="familiasAlcancadas" />
+      </label>
+    </div>
+    <div class="form-row">
+      <label>
+        Parceiros (separar por vírgula)
+        <input type="text" [(ngModel)]="parceirosText" name="parceirosAtuando" />
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Salvar</button>
+      <button class="btn" type="button" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+</section>

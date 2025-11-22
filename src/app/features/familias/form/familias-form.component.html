@@ -1,0 +1,56 @@
+<section class="familia-form">
+  <h2>{{ editingId ? 'Editar família' : 'Cadastrar família' }}</h2>
+  <form (ngSubmit)="salvar()">
+    <div class="form-row">
+      <label>
+        Responsável
+        <input type="text" [(ngModel)]="form.nomeReferencia" name="nomeReferencia" required />
+      </label>
+      <label>
+        Bairro
+        <input type="text" [(ngModel)]="form.bairro" name="bairro" required />
+      </label>
+    </div>
+    <div class="form-row">
+      <label>
+        Microrregião
+        <select (change)="form.microregiao = $any($event.target).value">
+          <option value="">-- selecionar --</option>
+          <option *ngFor="let a of areas" [value]="a.nome">{{ a.nome }} — {{ a.microregiao }}</option>
+        </select>
+      </label>
+      <label>
+        Número de membros
+        <input type="number" min="1" [(ngModel)]="form.numeroMembros" name="numeroMembros" />
+      </label>
+    </div>
+    <div class="form-row">
+      <label>
+        Prioridade
+        <select [(ngModel)]="form.prioridade" name="prioridade">
+          <option value="alta">Alta</option>
+          <option value="media">Média</option>
+          <option value="baixa">Baixa</option>
+        </select>
+      </label>
+      <label>
+        Situação
+        <select [(ngModel)]="form.situacao" name="situacao">
+          <option value="aguardando_visita">Aguardando visita</option>
+          <option value="em_acompanhamento">Em acompanhamento</option>
+          <option value="concluido">Encerrado</option>
+        </select>
+      </label>
+    </div>
+    <div class="form-row">
+      <label style="flex:1">
+        Vínculo CRAS
+        <input type="text" [(ngModel)]="form.vinculoCras" name="vinculoCras" />
+      </label>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn primary">Salvar</button>
+      <button type="button" class="btn" (click)="cancelar()">Cancelar</button>
+    </div>
+  </form>
+</section>

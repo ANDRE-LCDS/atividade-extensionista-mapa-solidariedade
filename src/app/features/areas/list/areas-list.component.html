@@ -1,0 +1,47 @@
+<section class="areas-list">
+  <h2>Áreas mapeadas</h2>
+
+  <div class="area-list">
+    <article *ngFor="let a of areas" class="area-card">
+      <header>
+        <h3>{{ a.nome }}</h3>
+        <p>Microrregião: <strong>{{ a.microregiao }}</strong></p>
+      </header>
+
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="label">Famílias identificadas</div>
+          <div class="value">{{ a.familiasIdentificadas }}</div>
+        </div>
+
+        <div class="metric">
+          <div class="label">Famílias alcançadas</div>
+          <div class="value">{{ a.familiasAlcancadas }}</div>
+        </div>
+
+        <div class="metric coverage">
+          <div class="label">Taxa de cobertura</div>
+          <div class="value">{{ cobertura(a) }}%</div>
+          <div class="progress">
+            <div class="bar" [style.width.%]="cobertura(a)"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="partners">
+        <span>Parceiros atuando:</span>
+        <ng-container *ngIf="a.parceirosAtuando.length; else semParceiros">
+          <span class="pill" *ngFor="let p of a.parceirosAtuando">{{ p }}</span>
+        </ng-container>
+        <ng-template #semParceiros>
+          <span class="none">Nenhum parceiro registrado ainda</span>
+        </ng-template>
+      </div>
+
+      <div class="footer row actions">
+        <button class="btn small" (click)="editar(a)">Editar</button>
+        <button class="btn small danger" (click)="remover(a)">Remover</button>
+      </div>
+    </article>
+  </div>
+</section>
